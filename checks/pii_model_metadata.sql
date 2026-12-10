@@ -1,3 +1,4 @@
+-- This check applies only to models in the demo PII staging folder.
 with model_metadata as (
     select
         unique_id,

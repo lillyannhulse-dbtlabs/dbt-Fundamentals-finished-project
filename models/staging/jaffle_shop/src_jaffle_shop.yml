@@ -5,6 +5,7 @@ sources:
     database: lillyh_sandbox
     schema: jaffle_shop
     tables:
+<<<<<<< HEAD
       - name: customers 
       - name: orders
         config:
@@ -12,3 +13,7 @@ sources:
           freshness:
             warn_after: {count: 12, period: hour}
             error_after: {count: 24, period: hour}
+=======
+      - name: customers
+      - name: orders
+>>>>>>> 5a1586d089ef6567ed1bb526752a3a77b00f2c92

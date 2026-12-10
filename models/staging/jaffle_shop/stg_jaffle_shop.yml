@@ -3,21 +3,24 @@ version: 2
 models:
   - name: stg_jaffle_shop__customers
     description: Staged customer data from our jaffle shop app.
-    columns: 
+    columns:
       - name: customer_id
         description: The primary key for customers.
         tests:
           - unique
           - not_null
+      - name: customer_name
+        description: Full customer name as provided by Jaffle Shop.
 
   - name: stg_jaffle_shop__orders
-    description: Staged order data from our jaffle shop app.
-    columns: 
+    description: Staged order data from our Jaffle Shop app.
+    columns:
       - name: order_id
         description: Primary key for orders.
         tests:
           - unique
           - not_null
+<<<<<<< HEAD
       - name: status
         description: "{{ doc('order_status') }}"
         tests:
@@ -29,10 +32,20 @@ models:
                   - returned
                   - placed
                   - return_pending
+=======
+>>>>>>> 5a1586d089ef6567ed1bb526752a3a77b00f2c92
       - name: customer_id
-        description: Foreign key to stg_customers.customer_id.
+        description: Foreign key to the staged Jaffle Shop customer.
         tests:
           - relationships:
               arguments:
                 to: ref('stg_jaffle_shop__customers')
+<<<<<<< HEAD
                 field: customer_id
+=======
+                field: customer_id
+      - name: order_date
+        description: Calendar date from the source ordered_at timestamp.
+      - name: order_total
+        description: Order total as reported by Jaffle Shop.
+>>>>>>> 5a1586d089ef6567ed1bb526752a3a77b00f2c92

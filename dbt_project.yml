@@ -17,14 +17,11 @@ test-paths: ["tests"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
-<<<<<<< HEAD
 
 info_schema:
   version: 1
 
 target-path: "target"  # directory which will store compiled SQL files
-=======
->>>>>>> 5a1586d089ef6567ed1bb526752a3a77b00f2c92
 clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"

@@ -1,0 +1,17 @@
+version: 2
+
+checks:
+  - name: pii_model_metadata
+    description: Demo PII models must declare a description, the pii tag, and a model owner.
+    config:
+      severity: error
+
+  - name: public_model_governance
+    description: Public models must belong to a dbt group and enforce a contract.
+    config:
+      severity: error
+
+  - name: staging_model_names
+    description: Staging model names must follow stg_<source>__<entity> in lowercase snake_case.
+    config:
+      severity: error

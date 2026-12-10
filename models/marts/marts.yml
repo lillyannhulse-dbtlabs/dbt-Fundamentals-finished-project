@@ -2,18 +2,25 @@ version: 2
 
 models:
   - name: dim_customers
-    description: customers dimension model
-    columns: 
+    description: One row per Jaffle Shop customer, with order history and lifetime order value.
+    columns:
       - name: customer_id
         description: The primary key for customers.
         tests:
           - unique
           - not_null
+      - name: customer_name
+        description: Full customer name as provided by Jaffle Shop.
+      - name: lifetime_value
+        description: Sum of Jaffle Shop order totals for the customer; null for customers with no orders.
+
   - name: fct_orders
-    description: orders fact model
+    description: One row per Jaffle Shop order.
     columns:
       - name: order_id
-        description: the primary key for orders
+        description: The primary key for orders.
         tests:
           - unique
           - not_null
+      - name: amount
+        description: Order total reported by Jaffle Shop, not a measure of Stripe payments collected.

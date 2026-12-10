@@ -1,6 +1,6 @@
 select
-    id as order_id,
-    user_id as customer_id,
-    order_date,
-    status
+    order_id,
+    customer_id,
+    cast(ordered_at as date) as order_date,
+    order_total
 from {{ source('jaffle_shop', 'orders') }}

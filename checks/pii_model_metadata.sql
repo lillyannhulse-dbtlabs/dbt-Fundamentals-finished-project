@@ -8,7 +8,7 @@ with model_metadata as (
             as missing_owner
     from {{ info_schema('models') }}
     where enabled
-        and package_name = 'my_new_project'
+        and package_name = (select project_name from {{ info_schema('project') }})
         and starts_with(original_file_path, 'models/staging/ci_policy_demo/')
 )
 

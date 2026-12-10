@@ -6,7 +6,7 @@ with public_models as (
         not coalesce(contract_enforced, false) as missing_contract
     from {{ info_schema('models') }}
     where enabled
-        and package_name = 'my_new_project'
+        and package_name = (select project_name from {{ info_schema('project') }})
         and access = 'public'
 )
 

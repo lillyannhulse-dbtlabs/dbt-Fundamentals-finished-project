@@ -1,3 +1,4 @@
+-- This check covers enabled public models in the root project.
 with public_models as (
     select
         unique_id,

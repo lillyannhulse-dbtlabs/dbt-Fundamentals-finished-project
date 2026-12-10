@@ -1,3 +1,4 @@
+-- Staging model names use a double underscore between the source and entity.
 select
     unique_id,
     original_file_path,
